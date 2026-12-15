@@ -15,3 +15,9 @@ bash scripts/01-enable.sh
 ```
 
 Keep provider credentials out of the project directory. The example contains only non-secret deployment settings.
+
+## Register the GitHub provider
+
+Run `bash scripts/02-github-provider.sh`. The shell reads a GitHub token without echoing it and streams the creation flags to the CLI on standard input. The script verifies the provider state and reuses an existing provider. Use a dedicated credential with the shortest practical lifetime and permissions. The agent needs only repository and issue searches. A classic token with the repo scope also grants write access to private repositories, so a tool allowlist alone cannot limit its underlying privileges.
+
+[Auth provider creation reference](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/agent-identity/auth-providers/create)
