@@ -35,3 +35,7 @@ The deployment first provisions a federated identity and verifies its project, r
 Run `bash scripts/03-runtime.sh --inspect` to check an existing engine without updating it. Run `python3 -m unittest discover -s tests -v` for packaging and principal checks. The GitHub test module runs from `agents/github-agent` after installing `agent/requirements.txt` in an isolated Python 3.12 environment.
 
 [Google Cloud provider IAM reference](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/agent-identity/auth-providers/add-iam-policy-binding)
+
+## Register the Salesforce provider
+
+Use an app with client credentials enabled, a designated run-as user and access to the intended files. Set `SF_DOMAIN` to its bare My Domain hostname. Run `bash scripts/04-salesforce-provider.sh` and enter the app credentials at the hidden prompts. The script passes these directly to Auth Manager. It builds the token URL from the same hostname the client uses for Salesforce Files, avoiding the need to cache an OAuth response in session state.
