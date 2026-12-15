@@ -1,0 +1,9 @@
+.env*
+.venv/
+.git/
+**/__pycache__/
+tests/
+deployment/
+*.log
+*credentials*.json
+deployment_metadata.json

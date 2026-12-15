@@ -39,3 +39,11 @@ Run `bash scripts/03-runtime.sh --inspect` to check an existing engine without u
 ## Register the Salesforce provider
 
 Use an app with client credentials enabled, a designated run-as user and access to the intended files. Set `SF_DOMAIN` to its bare My Domain hostname. Run `bash scripts/04-salesforce-provider.sh` and enter the app credentials at the hidden prompts. The script passes these directly to Auth Manager. It builds the token URL from the same hostname the client uses for Salesforce Files, avoiding the need to cache an OAuth response in session state.
+
+## Deploy the Salesforce specialist
+
+Run `bash scripts/05-cloud-run.sh` from the project root with the same configuration loaded. The deployment reads the service account attached to Cloud Run and grants it access on the Salesforce provider. It explicitly removes two legacy fields when migrating an existing service. The application receives only the domain and provider reference for the integration. The ADK injects the OAuth credential into the authenticated function. Its search client restricts requests to a Salesforce My Domain and enriches at most five matching file versions.
+
+For integrated testing, run `FILE_QUERY="Search for a document about timeouts" bash scripts/verify.sh`. Choose a query that you know has a match in your Salesforce org. Inspect both responses for real links and document names. The caller must have permission to invoke each endpoint. Use the approved access route if your organization enforces Identity-Aware Proxy.
+
+Run isolated tests in the Salesforce folder with `uv run --frozen python -m unittest -v test_files`. The optional Terraform directory is a separate deployment scaffold. See [source notes](THIRD_PARTY.md) for attribution and scope.
